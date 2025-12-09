@@ -1,28 +1,22 @@
 #!/usr/bin/env python3
 import os
+import sys
+from aws_cdk import App, Environment
 
-import aws_cdk as cdk
+# Add the current directory to the Python path
+sys.path.insert(0, os.path.dirname(__file__))
 
-from sarcoma.dev.sarcoma.dev_stack import SarcomaDevStack
+from sarcoma_stack import SarcomaInfrastructureStack
 
+app = App()
 
-app = cdk.App()
-SarcomaDevStack(app, "SarcomaDevStack",
-    # If you don't specify 'env', this stack will be environment-agnostic.
-    # Account/Region-dependent features and context lookups will not work,
-    # but a single synthesized template can be deployed anywhere.
-
-    # Uncomment the next line to specialize this stack for the AWS Account
-    # and Region that are implied by the current CLI configuration.
-
-    #env=cdk.Environment(account=os.getenv('CDK_DEFAULT_ACCOUNT'), region=os.getenv('CDK_DEFAULT_REGION')),
-
-    # Uncomment the next line if you know exactly what Account and Region you
-    # want to deploy the stack to. */
-
-    #env=cdk.Environment(account='123456789012', region='us-east-1'),
-
-    # For more information, see https://docs.aws.amazon.com/cdk/latest/guide/environments.html
+# Deploy to your default AWS account/region
+# For production, specify account and region explicitly
+SarcomaInfrastructureStack(app, "SarcomaInfrastructureStack",
+    env=Environment(
+        account=os.getenv('CDK_DEFAULT_ACCOUNT'),
+        region=os.getenv('CDK_DEFAULT_REGION')
     )
+)
 
 app.synth()

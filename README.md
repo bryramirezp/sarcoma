@@ -1,58 +1,47 @@
+﻿# Sarcoma.dev
 
-# Welcome to your CDK Python project!
+We are an Alveolar Soft Part Sarcoma research company. We are building the world's most important platform dedicated to advancing ASPS understanding, treatment, and patient impact.
 
-This is a blank project for CDK development with Python.
+---
 
-The `cdk.json` file tells the CDK Toolkit how to execute your app.
+## Roadmap
 
-This project is set up like a standard Python project.  The initialization
-process also creates a virtualenv within this project, stored under the `.venv`
-directory.  To create the virtualenv it assumes that there is a `python3`
-(or `python` for Windows) executable in your path with access to the `venv`
-package. If for any reason the automatic creation of the virtualenv fails,
-you can create the virtualenv manually.
+### Today (Dec 2025)  Research Robot (Backend)
+**Physically:** Python code in the repo (scripts like main.py and stack.py).
 
-To manually create a virtualenv on MacOS and Linux:
+**What it does:** Runs continuously, reads PubMed, filters noise, and stores useful findings. No public UI yet  just the engine.
 
-```
-$ python -m venv .venv
-```
+### Jan 2026  Living Database (Data Asset)
+**Physically:** An S3 bucket of JSON files plus a well-organized DynamoDB table.
 
-After the init process completes and the virtualenv is created, you can use the following
-step to activate your virtualenv.
+**Value:** A clean, queryable dataset  e.g., answer "How many Phase 2 trials failed?" in milliseconds.
 
-```
-$ source .venv/bin/activate
-```
+**Unique angle:** Auto-updates every 24 hours  a "living systematic review."
 
-If you are a Windows platform, you would activate the virtualenv like this:
+### Future (2027+)  Intelligence API (Product)
+**Physically:** An API endpoint (and possibly a simple frontend).
 
-```
-% .venv\Scripts\activate.bat
-```
+**What it does:** Lets doctors, apps, and pharma query the system. Example: a rural doctor asks "Current treatments for pulmonary metastasis" and the system returns evidence-cited answers using RAG + a Vector DB.
 
-Once the virtualenv is activated, you can install the required dependencies.
+---
 
-```
-$ pip install -r requirements.txt
-```
+## Features
 
-At this point you can now synthesize the CloudFormation template for this code.
+- **Automated Paper Scraping:** Retrieves medical papers from PubMed API
+- **LLM Analysis:** Uses LLM for intelligent content analysis and structuring
+- **Vector Database Integration:** Stores embeddings in Pinecone for semantic search
+- **Serverless Architecture:** Built on AWS Lambda, Step Functions, and CDK
+- **Data Storage:** Raw PDFs/JSONs in S3, metadata in DynamoDB
 
-```
-$ cdk synth
-```
+## Architecture
 
-To add additional dependencies, for example other CDK libraries, just add
-them to your `setup.py` file and rerun the `pip install -r requirements.txt`
-command.
-
-## Useful commands
-
- * `cdk ls`          list all stacks in the app
- * `cdk synth`       emits the synthesized CloudFormation template
- * `cdk deploy`      deploy this stack to your default AWS account/region
- * `cdk diff`        compare deployed stack with current state
- * `cdk docs`        open CDK documentation
-
-Enjoy!
+- **Infrastructure as Code:** AWS CDK (Python) in sarcoma_stack.py
+- **Compute:** AWS Lambda (BioScraperFunction) running Python 3.10
+- **Orchestration:** AWS Step Functions (SarcomaOrchestrator)
+- **Storage:**
+  - S3 (SarcomaRawLake) for raw data
+  - DynamoDB (SarcomaMetadata) for paper catalog
+- **External Services:**
+  - LLM via Openrouter
+  - Pinecone Vector Database
+  - PubMed API
