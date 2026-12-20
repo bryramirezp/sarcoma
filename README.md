@@ -1,3 +1,12 @@
+> **Este repositorio está archivado.**
+> Sarkome se redujo a un solo repositorio: **[bryramirezp/sarkome](https://github.com/bryramirezp/sarkome)**,
+> que reúne el grafo, el agente y los documentos. El grafo está en vivo y se
+> puede recorrer en [barp.me/sarkome/grafo](https://barp.me/sarkome/grafo/).
+>
+> *This repository is archived. Sarkome now lives in one place: [bryramirezp/sarkome](https://github.com/bryramirezp/sarkome).*
+
+---
+
 ﻿# Sarcoma.dev
 
 We are an Alveolar Soft Part Sarcoma research company. We are building the world's most important platform dedicated to advancing ASPS understanding, treatment, and patient impact.
